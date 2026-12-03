@@ -636,13 +636,13 @@
     <div><b>Чат</b> — кнопка 💬 в комнате и на финише<span class="for-pc">, или клавиша <kbd>T</kbd></span><span class="for-mob">, дальше «Написать»</span>. В заезде писать нельзя — там говорят голосом. Чат можно выключить</div>
     <div><b>Звук</b> игры выключается в настройках и на экране паузы</div>
     <div><b>Голос</b> — кнопка с микрофоном в комнате, в заезде и на финише. Микрофон выключен, пока сам не включишь; чужие голоса слышно сразу. Заглушить всех — кнопка «Голоса» в комнате или кнопка с динамиком под паузой в заезде; одного игрока — нажми на 🎤 возле его имени в комнате</div>
-    <div><b>Онлайн-гонка</b> — комната с другими игроками. Старт даёт хозяин комнаты, когда все нажали «Готов»; автостарта нет. Ботов в ней нет, только люди. «Найти гонку» заводит в комнату к другим, «Создать свою» открывает твою. Трассу, круги и условия выбирает хозяин комнаты. Зашёл во время заезда — поедешь в следующем</div>
+    <div><b>Онлайн-гонка</b> — нажал «Онлайн», и тебя сразу соединяет со всеми, кто ждёт гонку. Если пока никого — ты первый, следующие попадут к тебе сами. Старт даёт хозяин комнаты, когда все нажали «Готов»; автостарта нет. Ботов в ней нет, только люди. «Найти гонку» заводит в комнату к другим, «Создать свою» открывает твою. Трассу, круги и условия выбирает хозяин комнаты. Зашёл во время заезда — поедешь в следующем</div>
     <div><b>Гонка на ставку</b> — в комнате с друзьями хозяин назначает взнос, в «Онлайн» есть столы на 100, 500 и 2000 монет. Взнос списывается на старте у каждого, весь банк получает тот, кто финишировал первым. Вышел из заезда сам — взнос остаётся в банке; если заезд сорвался из-за хозяина комнаты, взнос возвращается. Выбывания в таких заездах нет</div>
     <div><b>Позвать друга</b> — в разделе «Играть». Друг, который пришёл по твоей ссылке и раньше не играл, получает 1000 монет, и ты тоже</div>
     <div><b>Тренировка</b> — трасса без соперников, с подсказками по шагам: руль, занос, бонусы. Монеты и рекорды в ней не идут</div>
     <div><b>Рекорды</b> — мировая таблица лучших времён по каждой трассе, с именем и флагом страны игрока. В неё идут заезды в обычных условиях (без «обратно», дождя и выбывания), сыгранные в Telegram</div>
     <div><b>Монеты</b> дают за каждый заезд, на них открываются машины — у каждой свои скорость, разгон, управляемость и прочность</div>
-    <div style="opacity:.5;margin-top:8px">версия 110</div>
+    <div style="opacity:.5;margin-top:8px">версия 111</div>
   </div>
 </div>
 
@@ -659,10 +659,10 @@
   <div id="ltags"></div>
   <button class="ghost backbtn" id="mpback" aria-label="Назад"><i>‹</i><span>Назад</span></button>
   <h1 style="font-size:34px" id="mph1">Играть вместе</h1>
-  <div id="mpseek"><i></i><b>Ищу комнату с игроками…</b><span>Обычно это несколько секунд</span></div>
+  <div id="mpseek"><i></i><b>Ищу игроков…</b><span>Соединяю со всеми, кто сейчас ждёт гонку</span></div>
   <div id="mpstart">
     <div class="onlonly">
-      <div class="sub">Гонка с игроками со всего мира, без ботов. Старт — как только вас двое или больше</div>
+      <div class="sub">Гонка с игроками со всего мира, без ботов. «Найти гонку» соединяет со всеми, кто ждёт</div>
       <div class="btns"><button class="main" id="mpfind">Найти гонку</button><button class="ghost" id="mpmake">Создать свою</button></div>
       <div class="sub" style="margin:10px 0 0;font-size:12.5px;opacity:.8">В своей комнате трассу и условия задаёшь ты</div>
       <div class="sub" style="margin:14px 0 6px">Гонка на ставку: каждый вносит монеты, победитель забирает весь банк</div>
@@ -725,7 +725,7 @@
     <button class="ghost" id="mpleave" style="display:none">Выйти из комнаты</button>
   </div>
   <div class="emorow" id="femo" style="display:none"></div>
-  <div class="fver">Turbo Drift · версия 110</div>
+  <div class="fver">Turbo Drift · версия 111</div>
   <div class="linkbox" id="linkbox"></div>
 </div>
 
@@ -4346,12 +4346,12 @@ function pubEnter(tr, k, nid) {
 }
 function pubPick() { let t = NET.track | 0; if (TRACKS.length > 1) while (t === (NET.track | 0)) t = Math.floor(Math.random()*TRACKS.length); NET.track = t; NET.opt = { rev: false, rain: false, ko: false, laps: 0 }; }
 function netQuick(text, make) {
-  if (NET.busy || NET.on) return; NET.busy = true; NET.qon = true; NET.scr = 'onl'; NET.mine = !!make; const tok = NET.qtok = (NET.qtok || 0) + 1; document.getElementById('welcome').classList.add('hidden'); netOpen(); mpSeek(true); if (text) document.querySelector('#mpseek b').textContent = text; else document.querySelector('#mpseek b').textContent = make ? 'Открываю твою комнату…' : 'Ищу комнату с игроками…';
+  if (NET.busy || NET.on) return; NET.busy = true; NET.qon = true; NET.scr = 'onl'; NET.mine = !!make; const tok = NET.qtok = (NET.qtok || 0) + 1; document.getElementById('welcome').classList.add('hidden'); netOpen(); mpSeek(true); if (text) document.querySelector('#mpseek b').textContent = text; else document.querySelector('#mpseek b').textContent = make ? 'Открываю твою комнату…' : 'Ищу игроков…';
   const stop = function (t) { if (NET.qtok !== tok) return; NET.busy = false; NET.qon = false; mpSeek(false); mpMsg(t); };
   const step = function (k, hops, miss) { if (NET.qtok !== tok) return; if (k >= PUB.slots || hops > PUB.slots*2) return stop('Все открытые комнаты заняты, попробуй через минуту');
     netTransport(function (tr) { tr.host(pubCode(k), function (err) {
       if (NET.qtok !== tok) { tr.close(); return; }
-      if (!err) { NET.busy = false; NET.qon = false; pubOwn(tr, k); if (!make && !text) toast('Открытых комнат сейчас нет — открыта твоя. Ждём соперников'); return; }
+      if (!err) { NET.busy = false; NET.qon = false; pubOwn(tr, k); if (!make && !text) toast('Пока никто не ждёт — ты первый. Следующие попадут к тебе сами'); return; }
       tr.close(); if (err !== 'unavailable-id') return stop(netError(err));
       if (make) return step(k + 1, hops + 1, 0);          // somebody's room: the player asked for his own, so on to the next free name
       pubKnock(pubCode(k), function (r, tr2, a) { if (NET.qtok !== tok) { if (r === 'in') tr2.close(); return; }
@@ -5191,7 +5191,7 @@ document.getElementById('play').addEventListener('click', function () { audio();
 document.getElementById('wgo').addEventListener('click', function () { FRESH = false; CHAMP.on = false; opt = { rev: false, rain: false, ko: false }; TRAIN.on = false; TRAIN.hints = true; startRace(0, false); });
 document.getElementById('wmenu').addEventListener('click', welcomeClose);
 document.getElementById('mphost').addEventListener('click', netHost);
-document.getElementById('mpquick').addEventListener('click', function () { audio(); NET.scr = 'onl'; PUB.stake = 0; netOpen(); }); document.getElementById('mpfind').addEventListener('click', function () { PUB.stake = 0; netQuick(); }); document.getElementById('mpmake').addEventListener('click', function () { PUB.stake = 0; netQuick('', true); });
+document.getElementById('mpquick').addEventListener('click', function () { audio(); NET.scr = 'onl'; PUB.stake = 0; netQuick(); });          // one press: straight in with everybody who is waiting; a room of one's own and the stake tables are behind «Отмена» document.getElementById('mpfind').addEventListener('click', function () { PUB.stake = 0; netQuick(); }); document.getElementById('mpmake').addEventListener('click', function () { PUB.stake = 0; netQuick('', true); });
 STAKE_POOLS.forEach(function (n) { const b = document.createElement('button'); b.className = 'ghost'; b.textContent = String(n); b.setAttribute('aria-label', 'Гонка со взносом ' + n + ' монет');
   b.addEventListener('click', function () { if (!potCan()) { mpMsg('Столы со взносом работают, когда игра открыта в Telegram'); haptic('light'); return; } if (WALLET.coins < n) { mpMsg('На взнос нужно ' + n + ' монет, у тебя ' + WALLET.coins); haptic('light'); return; } PUB.stake = n; netQuick(); }); document.getElementById('mpstakes').appendChild(b); });
 document.getElementById('mpstakebtn').addEventListener('click', function () { if (!NET.on || !NET.host || NET.pub || NET.racing) return; if (!potCan()) { note('Гонки на взнос работают, когда игра открыта в Telegram', 2800); haptic('light'); return; } const at = STAKES.indexOf(NET.stake | 0); NET.stake = STAKES[(at + 1) % STAKES.length]; if (NET.stake > 0 && NET.opt) NET.opt.ko = false; for (const p of NET.roster) delete p.rdy;          // a new sum: whoever agreed to the old one agrees again
@@ -5203,7 +5203,10 @@ for (const d of [-1, 1]) document.getElementById(d < 0 ? 'mpcarprev' : 'mpcarnex
 document.getElementById('mpjoin').addEventListener('click', function () { netJoin(document.getElementById('mpcode').value); });
 document.getElementById('mpgo').addEventListener('click', netStart); document.getElementById('mprdy').addEventListener('click', function () { netReady(); });
 document.getElementById('mpshare').addEventListener('click', netShare);
-document.getElementById('mpback').addEventListener('click', function () { toMenu(); playOpen(); });
+document.getElementById('mpback').addEventListener('click', function () {
+  // cancelling the search for an online race leaves one on the «Онлайн» screen, with a room of one's own and the stake tables
+  if (NET.qon && NET.scr === 'onl' && !NET.on) { NET.qtok = (NET.qtok || 0) + 1; NET.busy = false; NET.qon = false; mpSeek(false); mpMsg(''); return; }
+  toMenu(); playOpen(); });
 document.getElementById('tuneopen').addEventListener('click', function () { audio(); if (!owns(garCar())) { garage.view = garage.type; buildGarage(); } garOpen(); }); document.getElementById('gback').addEventListener('click', garClose); document.getElementById('gbuy').addEventListener('click', garAct);
 document.getElementById('careeropen').addEventListener('click', function () { audio(); buildCareer(); document.getElementById('career').classList.remove('hidden'); }); document.getElementById('careerclose').addEventListener('click', function () { document.getElementById('career').classList.add('hidden'); }); document.getElementById('careergo').addEventListener('click', function () { careerGo(CAREER.sel); });
 document.getElementById('weekopen').addEventListener('click', function () { audio(); weekOpen(); }); document.getElementById('weekclose').addEventListener('click', function () { document.getElementById('week').classList.add('hidden'); }); document.getElementById('weekgo').addEventListener('click', weekGo);
