@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Turbo Drift</title>
+<title>Poyga</title>
 <style>
   html, body { margin: 0; height: 100%; overflow: hidden; background: #8fc4f2; color: #fff;
     font-family: -apple-system, "SF Pro Text", Roboto, "Segoe UI", sans-serif;
@@ -474,7 +474,7 @@
 <div class="screen" id="menu">
   <div class="mver" id="mver"></div>
   <div class="mhead">
-    <h1>TURBO <span>DRIFT</span></h1>
+    <h1>POY<span>GA</span></h1>
     <div class="sub" id="hello">Гонки с бонусами</div>
     <div class="coins" id="coins" title="Монеты: дают за заезды, тратятся на машины"></div>
   </div>
@@ -594,7 +594,7 @@
 </div>
 
 <div class="screen hidden" id="welcome">
-  <h1>TURBO <span>DRIFT</span></h1>
+  <h1>POY<span>GA</span></h1>
   <div class="sub">Гонки с бонусами: обгоняй, стреляй, уходи на турбо</div>
   <div class="wcard">
     <div class="for-mob"><b>Держи телефон горизонтально</b><br><b>Руль</b> — наклоняй телефон влево и вправо<br><b>Газ</b> — сам, для заноса и остановки кнопка <b>ТОРМОЗ</b><br><b>Круглые кнопки справа</b> — бонусы, которые подобрал на трассе: нажал — применил</div>
@@ -642,7 +642,7 @@
     <div><b>Тренировка</b> — трасса без соперников, с подсказками по шагам: руль, занос, бонусы. Монеты и рекорды в ней не идут</div>
     <div><b>Рекорды</b> — мировая таблица лучших времён по каждой трассе, с именем и флагом страны игрока. В неё идут заезды в обычных условиях (без «обратно», дождя и выбывания), сыгранные в Telegram</div>
     <div><b>Монеты</b> дают за каждый заезд, на них открываются машины — у каждой свои скорость, разгон, управляемость и прочность</div>
-    <div style="opacity:.5;margin-top:8px">версия 111</div>
+    <div style="opacity:.5;margin-top:8px">версия 112</div>
   </div>
 </div>
 
@@ -725,7 +725,7 @@
     <button class="ghost" id="mpleave" style="display:none">Выйти из комнаты</button>
   </div>
   <div class="emorow" id="femo" style="display:none"></div>
-  <div class="fver">Turbo Drift · версия 111</div>
+  <div class="fver">Poyga · версия 112</div>
   <div class="linkbox" id="linkbox"></div>
 </div>
 
@@ -4244,7 +4244,7 @@ function netTransport(cb) {
 function netSend(m) { if (!NET.on || !NET.tr) return; if (NET.host) NET.tr.all(m, -1); else NET.tr.send(0, m); }
 function carByNid(n) { for (const c of cars) if (c.nid === n) return c; return null; }
 function mpMsg(t) { document.getElementById('mpmsg').textContent = t || ''; }
-function netError(e) { return ({ 'peer-unavailable': 'Комната с таким кодом не найдена', 'unavailable-id': 'Такой код уже занят, попробуй ещё раз', load: 'Не удалось загрузить модуль связи. Игра должна быть открыта с хостинга или из Telegram, нужен интернет', network: 'Нет связи с сервером, который сводит игроков', blocked: 'Нет связи с сервером, который сводит игроков. Если игра открыта в Claude — открой сам артефакт Turbo Drift, а не предпросмотр файла', denied: 'Нет прав на игру вместе в этом артефакте: владелец должен дать тебе доступ на участие', room: 'Не удалось открыть комнату, попробуй ещё раз', timeout: 'Не удалось соединиться: сеть одного из игроков не пропускает прямое соединение', browser: 'Этот браузер не поддерживает прямое соединение', connect: 'Не удалось соединиться с комнатой' })[e] || ('Ошибка соединения: ' + e); }
+function netError(e) { return ({ 'peer-unavailable': 'Комната с таким кодом не найдена', 'unavailable-id': 'Такой код уже занят, попробуй ещё раз', load: 'Не удалось загрузить модуль связи. Игра должна быть открыта с хостинга или из Telegram, нужен интернет', network: 'Нет связи с сервером, который сводит игроков', blocked: 'Нет связи с сервером, который сводит игроков. Если игра открыта в Claude — открой сам артефакт Poyga, а не предпросмотр файла', denied: 'Нет прав на игру вместе в этом артефакте: владелец должен дать тебе доступ на участие', room: 'Не удалось открыть комнату, попробуй ещё раз', timeout: 'Не удалось соединиться: сеть одного из игроков не пропускает прямое соединение', browser: 'Этот браузер не поддерживает прямое соединение', connect: 'Не удалось соединиться с комнатой' })[e] || ('Ошибка соединения: ' + e); }
 function mpSeek(on) { document.getElementById('mp').classList.toggle('seeking', !!on); document.getElementById('mph1').textContent = on ? 'Онлайн-гонка' : (NET.scr === 'onl' ? 'Онлайн' : 'С друзьями'); document.querySelector('#mpback span').textContent = on ? 'Отмена' : 'Назад'; }
 function netOpen() {
   for (const id of ['menu','playscr','finish','paused','setup','prefs','top','daily','career','week','garage']) document.getElementById(id).classList.add('hidden'); TRAIN.on = false; TRAIN.hints = false;
@@ -4688,8 +4688,8 @@ function netClosed(from) {
   netRoster();
 }
 function netShare() {
-  if (NET.tr && NET.tr.mesh) { const t2 = 'Заходи в Turbo Drift → «Играть» → «С друзьями», код комнаты ' + NET.code; const bx = document.getElementById('mplink'); bx.style.display = 'block'; bx.textContent = t2; try { navigator.clipboard.writeText(t2).then(function () { mpMsg('Текст скопирован'); }, function () {}); } catch (e) {} return; }
-  const text = 'Заходи в мою комнату в Turbo Drift, код ' + NET.code, link = APP_LINK ? APP_LINK + '?startapp=r_' + NET.code : location.href.split('#')[0] + '#r-' + NET.code;
+  if (NET.tr && NET.tr.mesh) { const t2 = 'Заходи в Poyga → «Играть» → «С друзьями», код комнаты ' + NET.code; const bx = document.getElementById('mplink'); bx.style.display = 'block'; bx.textContent = t2; try { navigator.clipboard.writeText(t2).then(function () { mpMsg('Текст скопирован'); }, function () {}); } catch (e) {} return; }
+  const text = 'Заходи в мою комнату в Poyga, код ' + NET.code, link = APP_LINK ? APP_LINK + '?startapp=r_' + NET.code : location.href.split('#')[0] + '#r-' + NET.code;
   if (tg && tg.openTelegramLink && APP_LINK) { try { tg.openTelegramLink('https://t.me/share/url?url=' + encodeURIComponent(link) + '&text=' + encodeURIComponent(text)); return; } catch (e) {} }
   const boxEl = document.getElementById('mplink'); boxEl.style.display = 'block'; boxEl.textContent = text + ' — ' + link;
   try { navigator.clipboard.writeText(text + ' — ' + link).then(function () { mpMsg('Ссылка скопирована'); }, function () {}); } catch (e) {}
@@ -5138,7 +5138,7 @@ function showChallenge() {
 // A friend who comes by this link and is new to the game brings a thousand coins to both: the server sees whose link it was.
 function invite() {
   const uid = tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.id; if (!uid || !APP_LINK) { note('Приглашения работают, когда игра открыта в Telegram', 2600); return; }
-  const link = APP_LINK + '?startapp=ref_' + uid, text = 'Гоняем в Turbo Drift — 3D-гонки прямо в Telegram: ракеты, дрифт, заезды с друзьями. Заходи по ссылке — на старте получишь 1000 монет.';
+  const link = APP_LINK + '?startapp=ref_' + uid, text = 'Гоняем в Poyga — 3D-гонки прямо в Telegram: ракеты, дрифт, заезды с друзьями. Заходи по ссылке — на старте получишь 1000 монет.';
   if (tg.openTelegramLink) { try { tg.openTelegramLink('https://t.me/share/url?url=' + encodeURIComponent(link) + '&text=' + encodeURIComponent(text)); return; } catch (e) {} }
   try { navigator.clipboard.writeText(text + ' ' + link).then(function () { note('Ссылка-приглашение скопирована'); }, function () {}); } catch (e) {}
 }
@@ -5152,7 +5152,7 @@ function share() {          // a challenge: in Telegram a card from the bot with
     shareLink(); });
 }
 function shareLink() {
-  const text = 'Я проехал трассу «' + TRACKS[T.id].name + (T.rev ? ', обратно' : '') + (RAIN ? ', дождь' : '') + '» за ' + fmt(finishMs) + ' в Turbo Drift. Попробуй обогнать!';
+  const text = 'Я проехал трассу «' + TRACKS[T.id].name + (T.rev ? ', обратно' : '') + (RAIN ? ', дождь' : '') + '» за ' + fmt(finishMs) + ' в Poyga. Попробуй обогнать!';
   const link = APP_LINK ? APP_LINK + '?startapp=' + makeCode(T.id, finishMs, '_') : location.href.split('#')[0] + '#' + makeCode(T.id, finishMs, '-');
   if (tg && tg.openTelegramLink && APP_LINK) { try { tg.openTelegramLink('https://t.me/share/url?url=' + encodeURIComponent(link) + '&text=' + encodeURIComponent(text)); return; } catch (e) {} }
   const boxEl = document.getElementById('linkbox'); boxEl.style.display = 'block'; boxEl.textContent = text + ' ' + link;

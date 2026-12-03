@@ -1,4 +1,4 @@
-// Turbo Drift — the bot's replies and the world records.
+// Poyga (once Poyga) — the bot's replies and the world records.
 // Cloudflare Worker. Needs: a D1 database bound as DB, secrets BOT_TOKEN and HOOK_SECRET.
 // Optional plain variables: GAME_URL (where the game is hosted), BOT_NAME, APP_NAME.
 
@@ -179,7 +179,7 @@ function statsPage(st, starts, recs) {
   const table = (head, rows, empty) => '<div class="scroll"><table><thead><tr>' + head.map((h) => '<th>' + h + '</th>').join('') + '</tr></thead><tbody>' + (rows.length ? rows.join('') : '<tr><td class="dim" colspan="' + head.length + '">' + empty + '</td></tr>') + '</tbody></table></div>';
   const stamp = (at) => { const t = new Date((at + 5*3600)*1000); return String(t.getUTCDate()).padStart(2, '0') + '.' + String(t.getUTCMonth() + 1).padStart(2, '0') + ' ' + String(t.getUTCHours()).padStart(2, '0') + ':' + String(t.getUTCMinutes()).padStart(2, '0'); };
   const srcMax = Math.max(1, ...st.sources.map((r) => r.n)), SRC = { direct: 'без метки', ref: 'приглашение друга', group: 'кнопка бота в группе', challenge: 'вызов «обгони моё время»', room: 'ссылка на комнату', bot_online: 'бот: онлайн-гонка', bot_friends: 'бот: гонка с друзьями' };
-  return '<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Turbo Drift — статистика</title><style>' +
+  return '<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Poyga — статистика</title><style>' +
     ':root{color-scheme:light dark;--surface:#fcfcfb;--card:#ffffff;--line:#e4e3de;--text:#0b0b0b;--text2:#52514e;--muted:#8a8982;--series:#2a78d6;--track:#ecebe6}' +
     '@media(prefers-color-scheme:dark){:root{--surface:#1a1a19;--card:#232322;--line:#383835;--text:#f0efec;--text2:#c3c2b7;--muted:#8f8e86;--series:#3987e5;--track:#30302e}}' +
     '*{box-sizing:border-box}body{margin:0;padding:20px 16px 40px;background:var(--surface);color:var(--text);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}main{max-width:1080px;margin:0 auto}' +
@@ -191,7 +191,7 @@ function statsPage(st, starts, recs) {
     '.scroll{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:7px 12px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}tbody tr:last-child td{border-bottom:0}th{font-size:12px;font-weight:600;color:var(--text2)}td:first-child,th:first-child{text-align:left}td.dim{color:var(--muted)}tr.now td:first-child{font-weight:700}' +
     '.pc{display:inline-block;min-width:38px}.m{display:inline-block;vertical-align:middle;width:56px;height:6px;border-radius:3px;background:var(--track);margin-left:8px;overflow:hidden}.m u{display:block;height:100%;background:var(--series);border-radius:3px}.w .m{width:120px}' +
     '#tip{position:fixed;z-index:9;pointer-events:none;background:var(--text);color:var(--surface);font-size:12.5px;padding:4px 9px;border-radius:7px;transform:translate(-50%,-130%);white-space:nowrap;display:none}' +
-    '</style><main><header><h1>Turbo Drift — статистика</h1><span>дни по Ташкенту · счёт идёт с выкладки этой версии сервера</span><a href="">Обновить</a></header>' +
+    '</style><main><header><h1>Poyga — статистика</h1><span>дни по Ташкенту · счёт идёт с выкладки этой версии сервера</span><a href="">Обновить</a></header>' +
     '<div class="tiles">' + tile('Игроков всего', st.total.players | 0, 'новых с начала счёта: ' + (st.total.fresh | 0)) + tile('Новых сегодня', today.n, 'вчера: ' + yest.n) + tile('Играло сегодня', today.dau, 'вчера: ' + yest.dau) + tile('Заездов сегодня', today.races, 'вчера: ' + yest.races) +
       tile('Возврат на 1-й день', d1 === null ? '—' : d1 + '%', d1 === null ? 'появится завтра' : 'новички за 2 недели') + tile('Возврат на 7-й день', d7 === null ? '—' : d7 + '%', d7 === null ? 'появится через неделю' : 'кому уже есть 7 дней') + tile('Групп с ботом', st.groups, 'с рекордами: ' + recs + ' игроков') + '</div>' +
     '<div class="charts">' + chart('Играло в день', 'dau', 'игроков') + chart('Новых игроков в день', 'n', 'новых') + chart('Заездов в день', 'races', 'заездов') + '</div>' +
@@ -290,10 +290,10 @@ async function share(env, q) {
   const bits = +m[1], tr = bits & 31, ms = parseInt(m[2], 36); if (bits > 127 || !(tr < TRACK_NAMES.length) || !(ms > 5000 && ms < 3600000)) return json({ ok: false, err: 'range' }, 400);
   const uz = q.lang === 'uz', bot = env.BOT_NAME || 'TurboDriftBot', app = env.APP_NAME || 'play', link = 'https://t.me/' + bot + '/' + app + '?startapp=' + m[0], img = (env.GAME_URL || 'https://bvseer.github.io/turbo-drift/') + 'share.jpg';
   const track = '«' + TRACK_NAMES[tr] + ((bits & 32) ? (uz ? ', teskari' : ', обратно') : '') + ((bits & 64) ? (uz ? ', yomg‘irda' : ', дождь') : '') + '»';
-  const text = uz ? '🏁 ' + me.name + ' — ' + track + ', ' + fmtMs(ms) + '\nTezroq o‘ta olasizmi? Turbo Drift — Telegram ichidagi poyga.' : '🏁 ' + me.name + ' — ' + track + ' за ' + fmtMs(ms) + '\nСможешь быстрее? Turbo Drift — гонки прямо в Telegram.';
+  const text = uz ? '🏁 ' + me.name + ' — ' + track + ', ' + fmtMs(ms) + '\nTezroq o‘ta olasizmi? Poyga — Telegram ichidagi musobaqa.' : '🏁 ' + me.name + ' — ' + track + ' за ' + fmtMs(ms) + '\nСможешь быстрее? Poyga — гонки прямо в Telegram.';
   const kb = { inline_keyboard: [[{ text: uz ? '🏎 Poygani boshlash' : '🏎 Обогнать', url: link }]] }, id = 'c' + Date.now().toString(36); let why = '';
   for (const result of [{ type: 'photo', id: id, photo_url: img, thumbnail_url: img, photo_width: 800, photo_height: 800, caption: text, reply_markup: kb },          // the picture first; a plain card if Telegram will not take it
-    { type: 'article', id: id, title: 'Turbo Drift', description: track + ' · ' + fmtMs(ms), input_message_content: { message_text: text }, reply_markup: kb }]) {
+    { type: 'article', id: id, title: 'Poyga', description: track + ' · ' + fmtMs(ms), input_message_content: { message_text: text }, reply_markup: kb }]) {
     try { const r = await (await fetch('https://api.telegram.org/bot' + env.BOT_TOKEN + '/savePreparedInlineMessage', { method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ user_id: me.id, result: result, allow_user_chats: true, allow_group_chats: true, allow_channel_chats: true }) })).json();
       if (r && r.ok && r.result && r.result.id) return json({ ok: true, id: String(r.result.id), kind: result.type }); why = String(r && r.description || ''); } catch (e) { why = 'net'; } }
@@ -350,7 +350,7 @@ async function weekPost(env) {
   let rows = [], groups = [];
   try { rows = (await withWeek(env, () => env.DB.prepare('SELECT name, ms FROM week WHERE wk = ? ORDER BY ms ASC, at ASC LIMIT 5').bind(wk - 1).all())).results || []; } catch (e) {}
   try { groups = (await withStat(env, () => env.DB.prepare('SELECT chat FROM grp WHERE week < ? ORDER BY at DESC LIMIT 100').bind(wk).all())).results || []; } catch (e) {}
-  const text = (rows.length ? '🏆 Итоги недели в Turbo Drift — трасса «' + TRACK_NAMES[weekTrack(wk - 1)] + '»\n' + rows.map((r, i) => (i + 1) + '. ' + r.name + ' — ' + fmtMs(r.ms)).join('\n') + '\n\n' : '') +
+  const text = (rows.length ? '🏆 Итоги недели в Poyga — трасса «' + TRACK_NAMES[weekTrack(wk - 1)] + '»\n' + rows.map((r, i) => (i + 1) + '. ' + r.name + ' — ' + fmtMs(r.ms)).join('\n') + '\n\n' : '') +
     '🏁 Новая неделя: турнир на трассе «' + TRACK_NAMES[weekTrack(wk)] + '». Лучшее время недели получает 3000 монет.\n\n/race — гонка этим чатом · /top — таблица · /stop — не присылать итоги';
   for (const g of groups) { let ok = false, code = 0;
     try { const r = await fetch('https://api.telegram.org/bot' + env.BOT_TOKEN + '/sendMessage', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ chat_id: g.chat, text: text, reply_markup: { inline_keyboard: [[{ text: '🏁 Играть', url: link }]] } }) });
@@ -368,7 +368,7 @@ async function telegram(env, request) {
   const send = (body) => fetch('https://api.telegram.org/bot' + env.BOT_TOKEN + '/sendMessage', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ chat_id: m.chat.id }, m.message_thread_id ? { message_thread_id: m.message_thread_id } : {}, body)) });
   const cm = /^\/([a-z_]+)(?:@(\w+))?(?:\s|$)/i.exec(text), cmd = cm && (!cm[2] || cm[2].toLowerCase() === bot.toLowerCase()) ? cm[1].toLowerCase() : '';
   const playBtn = priv ? { text: '🏁 Играть', web_app: { url: game } } : { text: '🏁 Играть', url: link }, raceBtn = { text: '🌍 Онлайн-гонка', url: link + '?startapp=online' }, friendsBtn = { text: '👥 Гонка с друзьями', url: link + '?startapp=friends' };          // «friends» opens the game on its room screen: make a room or enter a friend's code
-  const intro = '🏁 Turbo Drift — гонки с бонусами прямо в Telegram.\n\nОбгоняй, стреляй ракетами, уходи на турбо. Гоняй с ботами, с друзьями или с игроками со всего мира — и попади в таблицу рекордов.';
+  const intro = '🏁 Poyga — гонки с бонусами прямо в Telegram.\n\nОбгоняй, стреляй ракетами, уходи на турбо. Гоняй с ботами, с друзьями или с игроками со всего мира — и попади в таблицу рекордов.';
   if (!priv && !cmd) return new Response('ok');                       // in a group: only when called
   if (!priv && (m.chat.type === 'group' || m.chat.type === 'supergroup') && ['play', 'start', 'race', 'room', 'online', 'top', 'help', 'stop'].indexOf(cmd) >= 0) {          // a group that uses the bot gets the results of the week on Mondays; /stop turns that off
     try { await withStat(env, () => env.DB.prepare(cmd === 'stop' ? 'INSERT INTO grp (chat, title, at, week) VALUES (?1, ?2, ?3, 999999) ON CONFLICT (chat) DO UPDATE SET week = 999999' : 'INSERT INTO grp (chat, title, at, week) VALUES (?1, ?2, ?3, 0) ON CONFLICT (chat) DO UPDATE SET title = excluded.title, at = excluded.at, week = CASE WHEN ?4 = 1 AND grp.week = 999999 THEN 0 ELSE grp.week END')
@@ -416,7 +416,7 @@ export default {
         const st = await stats(env); if (url.searchParams.get('json')) return json(Object.assign({ starts: src, players_with_records: pl ? pl.n : 0 }, st));
         return new Response(statsPage(st, src, pl ? pl.n : 0), { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } });
       }
-      if (path === '/') return json({ ok: true, name: 'Turbo Drift', db: !!env.DB, token: !!env.BOT_TOKEN, key: !!env.HOOK_SECRET });
+      if (path === '/') return json({ ok: true, name: 'Poyga', db: !!env.DB, token: !!env.BOT_TOKEN, key: !!env.HOOK_SECRET });
       return json({ ok: false, err: 'path' }, 404);
     } catch (e) { return json({ ok: false, err: 'server', msg: String(e && e.message || e).slice(0, 200) }, 500); }
   },
